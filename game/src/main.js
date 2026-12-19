@@ -261,7 +261,8 @@ function drawRing(ring, depth, active) {
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffffff';
     ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 6;
-    ctx.fillText(`RING ${ring.index + 1} / ${COURSE.ringCount}`, cx, cy - r + 38);
+    // Cover shot: label below the ring so it clears the title subtitle.
+    ctx.fillText(`RING ${ring.index + 1} / ${COURSE.ringCount}`, cx, shotParam === 'cover' ? cy + r + 30 : cy - r + 38);
     ctx.restore();
   }
 }
@@ -405,8 +406,8 @@ function drawHud() {
   ctx.fillText(`RINGS ${run.threaded}/${COURSE.ringCount}  ·  ${ZONE_NAMES[run.zoneSeen < 0 ? 0 : run.zoneSeen]}`, W - 404, H - 30);
   ctx.restore();
 
-  // Wind telegraph
-  if (run.windTelegraph) {
+  // Wind telegraph (suppressed on the cover shot so the title block stays clean)
+  if (run.windTelegraph && shotParam !== 'cover') {
     const dir = run.windTelegraph.dir;
     ctx.save();
     ctx.fillStyle = '#7fd8ff';
@@ -477,7 +478,8 @@ function render() {
       if (ring) drawRing(ring, d, d === 0);
     }
   }
-  drawGlider();
+  // End screen: hide the glider (and its trail) so the end panel reads clean.
+  if (run.phase === 'playing' || run.phase === 'title') drawGlider();
   drawRain(zone);
   if (run.phase !== 'title') drawHud();
   if (shotParam === 'cover') drawCoverTitle();
