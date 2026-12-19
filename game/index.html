@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STORM RIDER — shave the ring edge or the storm takes you</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="overlay">
+    <div id="title-panel">
+      <h1>STORM RIDER</h1>
+      <p class="tagline">Ride 48 rings through 14 wind shifts and 5 storm surges before the front swallows your glider.</p>
+      <p class="dilemma">Safe flight loses: shave the ring edge or the storm takes you.</p>
+      <div id="route-map"></div>
+      <div class="howto">
+        <p><b>Steer</b> Arrow keys / WASD / mouse drag &nbsp;·&nbsp; <b>Shift</b> boost &nbsp;·&nbsp; <b>Space</b> brake &nbsp;·&nbsp; <b>M</b> mute</p>
+        <p>Thread rings to push the storm back. Near-miss the rim to build a streak (x2, x3, x5) and push it back further. Center passes reset the streak — and the front gains.</p>
+      </div>
+      <button id="start-btn">TAKE OFF — Enter</button>
+    </div>
+    <div id="end-panel" hidden>
+      <h2 id="end-title">FRONT OUTRUN</h2>
+      <div id="end-grade">S</div>
+      <div id="end-stats"></div>
+      <button id="again-btn">FLY AGAIN — Enter</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
